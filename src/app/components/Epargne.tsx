@@ -1,187 +1,101 @@
-import { ArrowLeft, Shield, TrendingUp, PiggyBank, Settings, Plus, Lock } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowLeft, Send, Plus, FileText, Receipt, Wallet, Snowflake, TrendingUp, PiggyBank, CreditCard } from 'lucide-react';
 
 interface EpargneProps {
   onNavigate: (screen: 'dashboard' | 'revenus' | 'epargne' | 'apprentissage') => void;
 }
 
+const quickActions = [
+  { id: 1, icon: Send, label: 'Send Money' },
+  { id: 2, icon: Plus, label: 'Topup' },
+  { id: 3, icon: FileText, label: 'Statements' },
+  { id: 4, icon: Receipt, label: 'Bills Pay' },
+  { id: 5, icon: Wallet, label: 'Loans' },
+  { id: 6, icon: Snowflake, label: 'Freeze Cards' },
+  { id: 7, icon: TrendingUp, label: 'Limit Request' },
+  { id: 8, icon: PiggyBank, label: 'Deposits' },
+];
+
 export default function Epargne({ onNavigate }: EpargneProps) {
-  const [autoSavePercentage, setAutoSavePercentage] = useState(30);
-  const [showSettings, setShowSettings] = useState(false);
-
-  const coffres = [
-    {
-      id: 1,
-      name: 'Retraite Sportive',
-      description: 'Fonds bloqués pour transition post-carrière',
-      amount: 4500000,
-      target: 10000000,
-      icon: Shield,
-      color: '#C8D900',
-      locked: true,
-    },
-    {
-      id: 2,
-      name: 'Investissement Futur',
-      description: 'Capital pour projets entrepreneuriaux',
-      amount: 2800000,
-      target: 5000000,
-      icon: TrendingUp,
-      color: '#C8D900',
-      locked: false,
-    },
-    {
-      id: 3,
-      name: 'Urgence Blessure',
-      description: 'Fonds de sécurité immédiatement disponible',
-      amount: 1200000,
-      target: 2000000,
-      icon: PiggyBank,
-      color: '#C8D900',
-      locked: false,
-    },
-  ];
-
-  const totalEpargne = coffres.reduce((sum, coffre) => sum + coffre.amount, 0);
-
   return (
-    <div className="min-h-screen bg-[#C8D900] pb-28">
-      <div className="max-w-md mx-auto px-6 pt-16">
+    <div className="min-h-screen bg-gradient-to-b from-[#2d4a2d] via-[#1a2a1a] to-[#0d1a0d] pb-28">
+      <div className="max-w-lg mx-auto px-4 pt-12">
+        {/* Header */}
         <div className="flex items-center gap-4 mb-8">
           <button
             onClick={() => onNavigate('dashboard')}
-            className="w-11 h-11 bg-[#1a1a1a] rounded-2xl flex items-center justify-center"
+            className="w-10 h-10 rounded-full bg-[#C8D900]/10 border border-[#C8D900]/20 flex items-center justify-center"
           >
-            <ArrowLeft className="w-5 h-5 text-white" />
+            <ArrowLeft className="w-5 h-5 text-[#C8D900]" />
           </button>
-          <h1 className="text-[#0a0a0a] text-3xl font-bold">Mon Épargne</h1>
+          <h1 className="text-white text-xl font-bold">Cards</h1>
         </div>
 
-        <div className="bg-[#1a1a1a] rounded-3xl p-6 mb-6">
-          <p className="text-white/60 text-sm font-medium mb-2">Total Épargné</p>
-          <div className="flex items-baseline gap-3 mb-6">
-            <h2 className="text-white text-4xl font-bold">{totalEpargne.toLocaleString()}</h2>
-            <span className="text-white/60 text-lg">FCFA</span>
-          </div>
-
-          <div className="bg-[#2a2a2a] rounded-2xl p-5">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-[#C8D900] rounded-xl flex items-center justify-center">
-                  <Settings className="w-5 h-5 text-[#0a0a0a]" />
+        {/* Credit Card */}
+        <div className="relative mb-8">
+          <div className="bg-gradient-to-br from-[#2d5a2d] via-[#3d6a3d] to-[#C8D900]/40 rounded-3xl p-6 aspect-[1.6/1] relative overflow-hidden">
+            {/* Card Background Pattern */}
+            <div className="absolute top-0 right-0 w-40 h-40 bg-[#C8D900]/10 rounded-full -translate-y-1/2 translate-x-1/4" />
+            <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#C8D900]/5 rounded-full translate-y-1/2 -translate-x-1/4" />
+            
+            <div className="relative h-full flex flex-col justify-between">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-white text-2xl font-bold">Janvis</p>
+                  <p className="text-white text-2xl font-bold">David</p>
                 </div>
-                <span className="text-white font-semibold">Épargne Automatique</span>
+                <div className="text-right">
+                  <p className="text-white/80 text-lg font-bold tracking-wider">VISA</p>
+                </div>
               </div>
-              <button
-                onClick={() => setShowSettings(!showSettings)}
-                className="text-[#C8D900] text-sm font-semibold"
-              >
-                {showSettings ? 'OK' : 'Modifier'}
-              </button>
+              
+              <div className="flex items-center gap-2 mt-2">
+                <CreditCard className="w-4 h-4 text-[#C8D900]" />
+                <span className="text-white/70 text-sm">Credit</span>
+              </div>
+
+              <div className="mt-auto">
+                <div className="flex items-end justify-between">
+                  <div>
+                    <p className="text-white/60 text-xs mb-1">Valid thru</p>
+                    <p className="text-white font-mono">12/30</p>
+                  </div>
+                  <p className="text-white font-mono text-lg tracking-wider">
+                    7820 5500 0835 3501
+                  </p>
+                </div>
+              </div>
             </div>
-            <p className="text-white/60 text-sm mb-4">
-              {autoSavePercentage}% de chaque revenu est automatiquement épargné
-            </p>
-
-            {showSettings && (
-              <div className="pt-4 border-t border-white/10">
-                <input
-                  type="range"
-                  min="0"
-                  max="50"
-                  value={autoSavePercentage}
-                  onChange={(e) => setAutoSavePercentage(Number(e.target.value))}
-                  className="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer"
-                  style={{
-                    background: `linear-gradient(to right, #C8D900 0%, #C8D900 ${autoSavePercentage * 2}%, rgba(255,255,255,0.2) ${autoSavePercentage * 2}%, rgba(255,255,255,0.2) 100%)`
-                  }}
-                />
-                <div className="flex justify-between text-white/40 text-xs mt-2">
-                  <span>0%</span>
-                  <span>25%</span>
-                  <span>50%</span>
-                </div>
-              </div>
-            )}
           </div>
         </div>
 
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-[#0a0a0a] text-lg font-bold">Mes Coffres</h3>
-          <button className="flex items-center gap-2 px-4 py-2 bg-[#1a1a1a] rounded-xl">
-            <Plus className="w-4 h-4 text-white" />
-            <span className="text-white text-sm font-semibold">Nouveau</span>
-          </button>
+        {/* Quick Actions */}
+        <div className="mb-6">
+          <h3 className="text-white font-semibold mb-4">Quick Actions</h3>
+          <div className="grid grid-cols-4 gap-3">
+            {quickActions.map((action) => {
+              const Icon = action.icon;
+              return (
+                <button
+                  key={action.id}
+                  className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-[#1a2a1a]/50 border border-[#C8D900]/10 hover:bg-[#C8D900]/10 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#C8D900]/10 flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-[#C8D900]" />
+                  </div>
+                  <span className="text-white/70 text-[10px] font-medium text-center leading-tight">
+                    {action.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="space-y-4">
-          {coffres.map((coffre) => {
-            const Icon = coffre.icon;
-            const progress = (coffre.amount / coffre.target) * 100;
-
-            return (
-              <div
-                key={coffre.id}
-                className="bg-[#1a1a1a] rounded-3xl p-6 hover:bg-[#1a1a1a]/95 transition-all"
-              >
-                <div className="flex items-start justify-between mb-5">
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 bg-[#C8D900]/20 rounded-2xl flex items-center justify-center flex-shrink-0">
-                      <Icon className="w-7 h-7 text-[#C8D900]" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <h4 className="text-white text-lg font-bold">{coffre.name}</h4>
-                        {coffre.locked && (
-                          <div className="flex items-center gap-1 px-2 py-1 bg-[#C8D900]/20 rounded-full">
-                            <Lock className="w-3 h-3 text-[#C8D900]" />
-                            <span className="text-[#C8D900] text-xs font-semibold">Bloqué</span>
-                          </div>
-                        )}
-                      </div>
-                      <p className="text-white/60 text-sm">{coffre.description}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-white/60">Progression</span>
-                    <span className="text-white font-semibold">{progress.toFixed(0)}%</span>
-                  </div>
-                  <div className="w-full h-3 bg-[#2a2a2a] rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-500 bg-[#C8D900]"
-                      style={{ width: `${progress}%` }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between pt-2">
-                    <p className="text-white font-bold text-xl">
-                      {coffre.amount.toLocaleString()} FCFA
-                    </p>
-                    <p className="text-white/60 text-sm">
-                      sur {(coffre.target / 1000000).toFixed(0)}M FCFA
-                    </p>
-                  </div>
-                </div>
-
-                {!coffre.locked && (
-                  <button className="w-full mt-5 py-3 bg-[#C8D900] text-[#0a0a0a] rounded-2xl font-bold text-sm hover:bg-[#d4e500] transition-colors">
-                    Ajouter des fonds
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="bg-[#1a1a1a] rounded-3xl p-6 mt-6">
-          <h4 className="text-white font-bold text-lg mb-2">💡 Conseil du jour</h4>
-          <p className="text-white/80 text-sm leading-relaxed">
-            Avec une épargne de {autoSavePercentage}%, vous êtes sur la bonne voie pour sécuriser votre avenir.
-            Les experts recommandent d'épargner au moins 30% de vos revenus pendant votre carrière sportive.
-          </p>
-        </div>
+        {/* Add Cards Button */}
+        <button className="w-full py-4 bg-[#C8D900] rounded-full flex items-center justify-center gap-2 font-semibold text-[#0a0a0a] shadow-lg shadow-[#C8D900]/20 active:scale-[0.98] transition-transform">
+          <Plus className="w-5 h-5" />
+          Add Cards
+        </button>
       </div>
     </div>
   );

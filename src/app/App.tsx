@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TrendingUp, BookOpen, CreditCard, Home } from 'lucide-react';
+import { Home, CreditCard, Clock, Search } from 'lucide-react';
 import Dashboard from './components/Dashboard';
 import Onboarding from './components/Onboarding';
 import Revenus from './components/Revenus';
@@ -38,63 +38,73 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#C8D900]">
+    <div className="min-h-screen bg-[#1a2a1a]">
       {renderScreen()}
 
       {currentScreen !== 'onboarding' && (
-        <nav className="fixed bottom-0 left-0 right-0 bg-[#1a1a1a] px-6 py-6">
-          <div className="max-w-md mx-auto flex items-center justify-around">
-            <button
-              onClick={() => setCurrentScreen('dashboard')}
-              className={`flex flex-col items-center gap-1.5 transition-colors ${
-                currentScreen === 'dashboard' ? 'text-[#C8D900]' : 'text-white/40'
-              }`}
-            >
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${
-                currentScreen === 'dashboard' ? 'bg-[#C8D900]' : 'bg-transparent'
-              }`}>
-                <Home className={`w-6 h-6 ${currentScreen === 'dashboard' ? 'text-[#0a0a0a]' : 'text-white/40'}`} />
-              </div>
-            </button>
+        <nav className="fixed bottom-0 left-0 right-0 bg-[#0d1a0d]/95 backdrop-blur-xl border-t border-[#C8D900]/10">
+          <div className="max-w-lg mx-auto px-4 py-3">
+            <div className="flex items-center justify-around relative">
+              {/* Home */}
+              <button
+                onClick={() => setCurrentScreen('dashboard')}
+                className="flex flex-col items-center gap-1 py-2 px-4"
+              >
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
+                  currentScreen === 'dashboard' ? 'bg-[#C8D900]/20' : ''
+                }`}>
+                  <Home className={`w-5 h-5 ${currentScreen === 'dashboard' ? 'text-[#C8D900]' : 'text-white/40'}`} />
+                </div>
+                <span className={`text-[10px] font-medium ${currentScreen === 'dashboard' ? 'text-[#C8D900]' : 'text-white/40'}`}>
+                  Home
+                </span>
+              </button>
 
-            <button
-              onClick={() => setCurrentScreen('revenus')}
-              className={`flex flex-col items-center gap-1.5 transition-colors ${
-                currentScreen === 'revenus' ? 'text-[#C8D900]' : 'text-white/40'
-              }`}
-            >
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${
-                currentScreen === 'revenus' ? 'bg-[#C8D900]' : 'bg-transparent'
-              }`}>
-                <TrendingUp className={`w-6 h-6 ${currentScreen === 'revenus' ? 'text-[#0a0a0a]' : 'text-white/40'}`} />
-              </div>
-            </button>
+              {/* Cards - Center floating button */}
+              <button
+                onClick={() => setCurrentScreen('epargne')}
+                className="flex flex-col items-center gap-1 -mt-8"
+              >
+                <div className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-[#C8D900]/30 transition-all ${
+                  currentScreen === 'epargne' ? 'bg-[#C8D900]' : 'bg-[#C8D900]'
+                }`}>
+                  <CreditCard className="w-6 h-6 text-[#0a0a0a]" />
+                </div>
+                <span className={`text-[10px] font-medium ${currentScreen === 'epargne' ? 'text-[#C8D900]' : 'text-white/40'}`}>
+                  Cards
+                </span>
+              </button>
 
-            <button
-              onClick={() => setCurrentScreen('epargne')}
-              className={`flex flex-col items-center gap-1.5 transition-colors ${
-                currentScreen === 'epargne' ? 'text-[#C8D900]' : 'text-white/40'
-              }`}
-            >
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${
-                currentScreen === 'epargne' ? 'bg-[#C8D900]' : 'bg-transparent'
-              }`}>
-                <CreditCard className={`w-6 h-6 ${currentScreen === 'epargne' ? 'text-[#0a0a0a]' : 'text-white/40'}`} />
-              </div>
-            </button>
+              {/* History */}
+              <button
+                onClick={() => setCurrentScreen('revenus')}
+                className="flex flex-col items-center gap-1 py-2 px-4"
+              >
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
+                  currentScreen === 'revenus' ? 'bg-[#C8D900]/20' : ''
+                }`}>
+                  <Clock className={`w-5 h-5 ${currentScreen === 'revenus' ? 'text-[#C8D900]' : 'text-white/40'}`} />
+                </div>
+                <span className={`text-[10px] font-medium ${currentScreen === 'revenus' ? 'text-[#C8D900]' : 'text-white/40'}`}>
+                  History
+                </span>
+              </button>
 
-            <button
-              onClick={() => setCurrentScreen('apprentissage')}
-              className={`flex flex-col items-center gap-1.5 transition-colors ${
-                currentScreen === 'apprentissage' ? 'text-[#C8D900]' : 'text-white/40'
-              }`}
-            >
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${
-                currentScreen === 'apprentissage' ? 'bg-[#C8D900]' : 'bg-transparent'
-              }`}>
-                <BookOpen className={`w-6 h-6 ${currentScreen === 'apprentissage' ? 'text-[#0a0a0a]' : 'text-white/40'}`} />
-              </div>
-            </button>
+              {/* Search */}
+              <button
+                onClick={() => setCurrentScreen('apprentissage')}
+                className="flex flex-col items-center gap-1 py-2 px-4"
+              >
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
+                  currentScreen === 'apprentissage' ? 'bg-[#C8D900]/20' : ''
+                }`}>
+                  <Search className={`w-5 h-5 ${currentScreen === 'apprentissage' ? 'text-[#C8D900]' : 'text-white/40'}`} />
+                </div>
+                <span className={`text-[10px] font-medium ${currentScreen === 'apprentissage' ? 'text-[#C8D900]' : 'text-white/40'}`}>
+                  Search
+                </span>
+              </button>
+            </div>
           </div>
         </nav>
       )}
