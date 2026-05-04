@@ -1,12 +1,15 @@
-import { useState } from 'react';
-import { Wallet, TrendingUp, BookOpen, CreditCard, Home } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { TrendingUp, BookOpen, CreditCard, Home } from 'lucide-react';
 import Dashboard from './components/Dashboard';
 import Onboarding from './components/Onboarding';
 import Revenus from './components/Revenus';
 import Epargne from './components/Epargne';
 import Apprentissage from './components/Apprentissage';
+import SplashScreen from './components/SplashScreen';
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
+  const [isFirstVisit, setIsFirstVisit] = useState(true);
   const [currentScreen, setCurrentScreen] = useState<'onboarding' | 'dashboard' | 'revenus' | 'epargne' | 'apprentissage'>('onboarding');
   const [userProfile, setUserProfile] = useState({
     name: '',
@@ -14,6 +17,19 @@ export default function App() {
     discipline: '',
     phone: ''
   });
+
+  useEffect(() => {
+    const hasVisited = localStorage.getItem('goalbank_visited');
+    if (hasVisited) {
+      setIsFirstVisit(false);
+      setShowSplash(false);
+    }
+  }, []);
+
+  const handleSplashComplete = () => {
+    setShowSplash(false);
+    localStorage.setItem('goalbank_visited', 'true');
+  };
 
   const handleOnboardingComplete = (profile: typeof userProfile) => {
     setUserProfile(profile);
@@ -39,6 +55,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#C8D900]">
+      {showSplash && isFirstVisit && (
+        <SplashScreen onComplete={handleSplashComplete} />
+      )}
       {renderScreen()}
 
       {currentScreen !== 'onboarding' && (
