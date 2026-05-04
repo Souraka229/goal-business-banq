@@ -18,9 +18,9 @@ const contacts = [
 ];
 
 const transactions = [
-  { id: 1, name: 'Send Money to Kuraishi H.', txId: 'CJ49011UZ0', amount: -450.00, time: '05:29 PM' },
-  { id: 2, name: 'Receive from Alina', txId: 'CJ79QZBUX4', amount: 1250.00, time: '12:37 PM' },
-  { id: 3, name: 'Payment to Nike Store', txId: 'CJ82PQLM21', amount: -89.99, time: '09:15 AM' },
+  { id: 1, name: 'Send Money to Kuraishi H.', txId: 'CJ49011UZ0', amount: -270000, time: '05:29 PM' },
+  { id: 2, name: 'Receive from Alina', txId: 'CJ79QZBUX4', amount: 750000, time: '12:37 PM' },
+  { id: 3, name: 'Payment to Nike Store', txId: 'CJ82PQLM21', amount: -53994, time: '09:15 AM' },
 ];
 
 export default function Dashboard({ userProfile, onNavigate }: DashboardProps) {
@@ -62,9 +62,9 @@ export default function Dashboard({ userProfile, onNavigate }: DashboardProps) {
             </div>
             <div className="flex items-baseline gap-1 mb-4">
               <span className="text-[#0a0a0a] text-4xl font-bold">
-                ${showBalance ? '23,590' : '••••••'}
+                {showBalance ? '14,154,000' : '••••••'}
               </span>
-              <span className="text-[#0a0a0a] text-2xl font-bold">.73</span>
+              <span className="text-[#0a0a0a] text-2xl font-bold"> FCFA</span>
               <button
                 onClick={() => setShowBalance(!showBalance)}
                 className="ml-3 w-8 h-8 rounded-full bg-[#0a0a0a]/10 flex items-center justify-center"
@@ -167,7 +167,7 @@ export default function Dashboard({ userProfile, onNavigate }: DashboardProps) {
                 </div>
                 <div className="text-right">
                   <p className={`font-semibold ${tx.amount > 0 ? 'text-[#C8D900]' : 'text-white'}`}>
-                    {tx.amount > 0 ? '+' : '-'}${Math.abs(tx.amount).toFixed(2)}
+                    {tx.amount > 0 ? '+' : '-'}{new Intl.NumberFormat('fr-FR').format(Math.abs(tx.amount))} FCFA
                   </p>
                   <p className="text-white/40 text-xs">{tx.time}</p>
                 </div>
