@@ -6,14 +6,14 @@ interface RevenusProps {
 }
 
 const allTransactions = [
-  { id: 1, name: 'Send Money to Kuraishi H.', txId: 'CJ49011UZ0', amount: -450.00, time: '05:29 PM', date: 'Today' },
-  { id: 2, name: 'Receive from Alina', txId: 'CJ79QZBUX4', amount: 1250.00, time: '12:37 PM', date: 'Today' },
-  { id: 3, name: 'Payment to Nike Store', txId: 'CJ82PQLM21', amount: -89.99, time: '09:15 AM', date: 'Today' },
-  { id: 4, name: 'Salary Deposit', txId: 'CJ91MNOP56', amount: 3500.00, time: '08:00 AM', date: 'Yesterday' },
-  { id: 5, name: 'Send Money to Mark', txId: 'CJ23DEFG78', amount: -200.00, time: '06:45 PM', date: 'Yesterday' },
-  { id: 6, name: 'Cashback Reward', txId: 'CJ45HIJK90', amount: 25.50, time: '02:30 PM', date: 'Yesterday' },
-  { id: 7, name: 'Electric Bill Payment', txId: 'CJ67LMNO12', amount: -156.00, time: '11:00 AM', date: '2 days ago' },
-  { id: 8, name: 'Receive from Robert', txId: 'CJ89PQRS34', amount: 800.00, time: '09:20 AM', date: '2 days ago' },
+  { id: 1, name: 'Send Money to Kuraishi H.', txId: 'CJ49011UZ0', amount: -270000, time: '05:29 PM', date: 'Today' },
+  { id: 2, name: 'Receive from Alina', txId: 'CJ79QZBUX4', amount: 750000, time: '12:37 PM', date: 'Today' },
+  { id: 3, name: 'Payment to Nike Store', txId: 'CJ82PQLM21', amount: -53994, time: '09:15 AM', date: 'Today' },
+  { id: 4, name: 'Salary Deposit', txId: 'CJ91MNOP56', amount: 2100000, time: '08:00 AM', date: 'Yesterday' },
+  { id: 5, name: 'Send Money to Mark', txId: 'CJ23DEFG78', amount: -120000, time: '06:45 PM', date: 'Yesterday' },
+  { id: 6, name: 'Cashback Reward', txId: 'CJ45HIJK90', amount: 15300, time: '02:30 PM', date: 'Yesterday' },
+  { id: 7, name: 'Electric Bill Payment', txId: 'CJ67LMNO12', amount: -93600, time: '11:00 AM', date: '2 days ago' },
+  { id: 8, name: 'Receive from Robert', txId: 'CJ89PQRS34', amount: 480000, time: '09:20 AM', date: '2 days ago' },
 ];
 
 export default function Revenus({ onNavigate }: RevenusProps) {
@@ -62,11 +62,11 @@ export default function Revenus({ onNavigate }: RevenusProps) {
         <div className="grid grid-cols-2 gap-3 mb-6">
           <div className="bg-[#1a2a1a]/50 rounded-2xl p-4 border border-[#C8D900]/10">
             <p className="text-white/50 text-xs mb-1">Total Income</p>
-            <p className="text-[#C8D900] text-xl font-bold">+${totalIncome.toFixed(2)}</p>
+            <p className="text-[#C8D900] text-xl font-bold">+{new Intl.NumberFormat('fr-FR').format(totalIncome)} FCFA</p>
           </div>
           <div className="bg-[#1a2a1a]/50 rounded-2xl p-4 border border-[#C8D900]/10">
             <p className="text-white/50 text-xs mb-1">Total Expense</p>
-            <p className="text-white text-xl font-bold">-${totalExpense.toFixed(2)}</p>
+            <p className="text-white text-xl font-bold">-{new Intl.NumberFormat('fr-FR').format(totalExpense)} FCFA</p>
           </div>
         </div>
 
@@ -113,7 +113,7 @@ export default function Revenus({ onNavigate }: RevenusProps) {
                     </div>
                     <div className="text-right">
                       <p className={`font-semibold ${tx.amount > 0 ? 'text-[#C8D900]' : 'text-white'}`}>
-                        {tx.amount > 0 ? '+' : '-'}${Math.abs(tx.amount).toFixed(2)}
+                        {tx.amount > 0 ? '+' : '-'}{new Intl.NumberFormat('fr-FR').format(Math.abs(tx.amount))} FCFA
                       </p>
                       <p className="text-white/40 text-xs">{tx.time}</p>
                     </div>
