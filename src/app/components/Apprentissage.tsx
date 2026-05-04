@@ -1,193 +1,111 @@
-import { ArrowLeft, Play, Clock, CheckCircle, TrendingUp, Award } from 'lucide-react';
+import { ArrowLeft, Search as SearchIcon, TrendingUp, Clock, Users, CreditCard, Wallet, PiggyBank } from 'lucide-react';
+import { useState } from 'react';
 
 interface ApprentissageProps {
   onNavigate: (screen: 'dashboard' | 'revenus' | 'epargne' | 'apprentissage') => void;
 }
 
-const capsules = [
-  {
-    id: 1,
-    title: 'Comment gérer un gros contrat',
-    duration: '2 min',
-    category: 'Gestion',
-    thumbnail: '💰',
-    completed: true,
-    gradient: 'from-[#C8D900] to-[#a8b900]',
-  },
-  {
-    id: 2,
-    title: 'Éviter la faillite après carrière',
-    duration: '2 min',
-    category: 'Prévention',
-    thumbnail: '🛡️',
-    completed: true,
-    gradient: 'from-[#C8D900] to-[#a8b900]',
-  },
-  {
-    id: 3,
-    title: 'Investir intelligemment en Afrique',
-    duration: '2 min',
-    category: 'Investissement',
-    thumbnail: '📈',
-    completed: false,
-    gradient: 'from-[#2a2a2a] to-[#1a1a1a]',
-  },
-  {
-    id: 4,
-    title: 'Les erreurs des footballeurs africains',
-    duration: '2 min',
-    category: 'Témoignages',
-    thumbnail: '⚽',
-    completed: false,
-    gradient: 'from-[#2a2a2a] to-[#1a1a1a]',
-  },
-  {
-    id: 5,
-    title: 'Préparer sa reconversion',
-    duration: '2 min',
-    category: 'Carrière',
-    thumbnail: '🎯',
-    completed: false,
-    gradient: 'from-[#2a2a2a] to-[#1a1a1a]',
-  },
-  {
-    id: 6,
-    title: "L'immobilier pour sportifs",
-    duration: '2 min',
-    category: 'Investissement',
-    thumbnail: '🏠',
-    completed: false,
-    gradient: 'from-[#2a2a2a] to-[#1a1a1a]',
-  },
+const recentSearches = ['Transfer', 'Nike Payment', 'Alina'];
+
+const categories = [
+  { id: 1, icon: CreditCard, label: 'Cards', color: 'bg-[#C8D900]' },
+  { id: 2, icon: Users, label: 'Contacts', color: 'bg-[#3d6a3d]' },
+  { id: 3, icon: TrendingUp, label: 'Investments', color: 'bg-[#2d5a2d]' },
+  { id: 4, icon: Wallet, label: 'Accounts', color: 'bg-[#4a7a4a]' },
+  { id: 5, icon: PiggyBank, label: 'Savings', color: 'bg-[#5a8a5a]' },
+  { id: 6, icon: Clock, label: 'Recurring', color: 'bg-[#6a9a6a]' },
+];
+
+const suggestions = [
+  { id: 1, title: 'Send money to family', desc: 'Quick transfer to saved contacts' },
+  { id: 2, title: 'Pay your bills', desc: 'Electricity, water, internet...' },
+  { id: 3, title: 'Request money', desc: 'Send a payment request' },
+  { id: 4, title: 'Check statements', desc: 'View your account history' },
 ];
 
 export default function Apprentissage({ onNavigate }: ApprentissageProps) {
-  const completedCount = capsules.filter((c) => c.completed).length;
-  const progress = (completedCount / capsules.length) * 100;
+  const [searchQuery, setSearchQuery] = useState('');
 
   return (
-    <div className="min-h-screen bg-[#C8D900] pb-28">
-      <div className="max-w-md mx-auto px-6 pt-16">
-        <div className="flex items-center gap-4 mb-8">
+    <div className="min-h-screen bg-gradient-to-b from-[#2d4a2d] via-[#1a2a1a] to-[#0d1a0d] pb-28">
+      <div className="max-w-lg mx-auto px-4 pt-12">
+        {/* Header */}
+        <div className="flex items-center gap-4 mb-6">
           <button
             onClick={() => onNavigate('dashboard')}
-            className="w-11 h-11 bg-[#1a1a1a] rounded-2xl flex items-center justify-center"
+            className="w-10 h-10 rounded-full bg-[#C8D900]/10 border border-[#C8D900]/20 flex items-center justify-center"
           >
-            <ArrowLeft className="w-5 h-5 text-white" />
+            <ArrowLeft className="w-5 h-5 text-[#C8D900]" />
           </button>
-          <h1 className="text-[#0a0a0a] text-3xl font-bold">L'Académie</h1>
+          <h1 className="text-white text-xl font-bold">Search</h1>
         </div>
 
-        <div className="bg-[#1a1a1a] rounded-3xl p-6 mb-6">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <p className="text-white/60 text-sm mb-2">Votre progression</p>
-              <div className="flex items-baseline gap-2">
-                <span className="text-white text-4xl font-bold">{completedCount}</span>
-                <span className="text-white/60 text-xl">/ {capsules.length}</span>
-              </div>
-            </div>
-            <div className="relative w-24 h-24">
-              <svg className="transform -rotate-90 w-24 h-24">
-                <circle
-                  cx="48"
-                  cy="48"
-                  r="40"
-                  stroke="rgba(200, 217, 0, 0.2)"
-                  strokeWidth="8"
-                  fill="none"
-                />
-                <circle
-                  cx="48"
-                  cy="48"
-                  r="40"
-                  stroke="#C8D900"
-                  strokeWidth="8"
-                  fill="none"
-                  strokeDasharray={`${2 * Math.PI * 40}`}
-                  strokeDashoffset={`${2 * Math.PI * 40 * (1 - progress / 100)}`}
-                  strokeLinecap="round"
-                />
-              </svg>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-white text-xl font-bold">{progress.toFixed(0)}%</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 px-4 py-2 bg-[#C8D900]/20 rounded-xl w-fit">
-            <Award className="w-5 h-5 text-[#C8D900]" />
-            <span className="text-[#C8D900] text-sm font-semibold">Continue comme ça ! 🎯</span>
-          </div>
+        {/* Search Bar */}
+        <div className="relative mb-6">
+          <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+          <input
+            type="text"
+            placeholder="Search transactions, contacts..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full h-14 bg-[#1a2a1a]/50 border border-[#C8D900]/10 rounded-2xl pl-12 pr-4 text-white placeholder:text-white/40 focus:outline-none focus:border-[#C8D900]/30"
+          />
         </div>
 
-        <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2">
-          <button className="px-5 py-2.5 bg-[#1a1a1a] text-white rounded-full text-sm font-semibold whitespace-nowrap">
-            Tout
-          </button>
-          <button className="px-5 py-2.5 bg-[#1a1a1a]/60 text-white/60 rounded-full text-sm font-semibold whitespace-nowrap hover:bg-[#1a1a1a] hover:text-white transition-colors">
-            Gestion
-          </button>
-          <button className="px-5 py-2.5 bg-[#1a1a1a]/60 text-white/60 rounded-full text-sm font-semibold whitespace-nowrap hover:bg-[#1a1a1a] hover:text-white transition-colors">
-            Investissement
-          </button>
-          <button className="px-5 py-2.5 bg-[#1a1a1a]/60 text-white/60 rounded-full text-sm font-semibold whitespace-nowrap hover:bg-[#1a1a1a] hover:text-white transition-colors">
-            Carrière
-          </button>
-        </div>
-
-        <h3 className="text-[#0a0a0a] text-lg font-bold mb-4">Capsules Vidéo</h3>
-
-        <div className="grid grid-cols-2 gap-4 mb-6">
-          {capsules.map((capsule) => (
-            <div
-              key={capsule.id}
-              className="bg-[#1a1a1a] rounded-3xl overflow-hidden hover:scale-105 transition-transform"
-            >
-              <div className={`relative h-40 bg-gradient-to-br ${capsule.gradient} flex items-center justify-center`}>
-                <span className="text-6xl">{capsule.thumbnail}</span>
-                {capsule.completed && (
-                  <div className="absolute top-3 right-3 w-7 h-7 bg-[#C8D900] rounded-full flex items-center justify-center">
-                    <CheckCircle className="w-5 h-5 text-[#0a0a0a]" />
-                  </div>
-                )}
-                <button className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/30 transition-colors">
-                  <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg">
-                    <Play className="w-7 h-7 text-[#0a0a0a] ml-1" fill="#0a0a0a" />
-                  </div>
-                </button>
-              </div>
-
-              <div className="p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="px-2 py-1 bg-[#C8D900]/20 rounded-full text-[#C8D900] text-xs font-semibold">
-                    {capsule.category}
-                  </span>
-                  <div className="flex items-center gap-1 text-white/40 text-xs">
-                    <Clock className="w-3 h-3" />
-                    <span>{capsule.duration}</span>
-                  </div>
-                </div>
-                <h4 className="text-white font-bold text-sm leading-tight">{capsule.title}</h4>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="bg-[#1a1a1a] rounded-3xl p-6">
-          <div className="flex items-start gap-4">
-            <div className="w-14 h-14 bg-[#C8D900] rounded-2xl flex items-center justify-center flex-shrink-0">
-              <TrendingUp className="w-7 h-7 text-[#0a0a0a]" />
-            </div>
-            <div className="flex-1">
-              <h4 className="text-white font-bold text-lg mb-2">Coaching Personnalisé</h4>
-              <p className="text-white/80 text-sm mb-4 leading-relaxed">
-                Besoin de conseils adaptés à votre situation ? Nos experts financiers sont là pour vous.
-              </p>
-              <button className="px-6 py-3 bg-[#C8D900] text-[#0a0a0a] rounded-2xl font-bold text-sm hover:bg-[#d4e500] transition-colors">
-                Réserver une session
+        {/* Recent Searches */}
+        <div className="mb-8">
+          <h3 className="text-white/50 text-xs uppercase tracking-wider mb-3">Recent Searches</h3>
+          <div className="flex flex-wrap gap-2">
+            {recentSearches.map((search, index) => (
+              <button
+                key={index}
+                className="px-4 py-2 bg-[#1a2a1a]/50 border border-[#C8D900]/10 rounded-full text-white text-sm"
+              >
+                {search}
               </button>
-            </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Categories */}
+        <div className="mb-8">
+          <h3 className="text-white/50 text-xs uppercase tracking-wider mb-3">Categories</h3>
+          <div className="grid grid-cols-3 gap-3">
+            {categories.map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <button
+                  key={cat.id}
+                  className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-[#1a2a1a]/50 border border-[#C8D900]/10 hover:bg-[#C8D900]/10 transition-colors"
+                >
+                  <div className={`w-12 h-12 rounded-xl ${cat.color} flex items-center justify-center`}>
+                    <Icon className="w-6 h-6 text-[#0a0a0a]" />
+                  </div>
+                  <span className="text-white text-xs font-medium">{cat.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Suggestions */}
+        <div>
+          <h3 className="text-white/50 text-xs uppercase tracking-wider mb-3">Suggestions</h3>
+          <div className="space-y-2">
+            {suggestions.map((sug) => (
+              <button
+                key={sug.id}
+                className="w-full flex items-center gap-4 p-4 rounded-2xl bg-[#1a2a1a]/50 border border-[#C8D900]/10 text-left hover:bg-[#C8D900]/10 transition-colors"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#C8D900]/20 flex items-center justify-center">
+                  <SearchIcon className="w-5 h-5 text-[#C8D900]" />
+                </div>
+                <div>
+                  <p className="text-white text-sm font-medium">{sug.title}</p>
+                  <p className="text-white/40 text-xs">{sug.desc}</p>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </div>
