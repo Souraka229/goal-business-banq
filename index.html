@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Goal Finance Africa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* GREEN PALETTE */
+            --primary-green: #25C485;
+            --secondary-green: #2EDD9A;
+            --light-green: #E8F8F3;
+            --dark-green: #1BA370;
+            
+            /* BLUE */
+            --primary-blue: #4A90E2;
+            --dark-blue: #2E5CB8;
+            
+            /* PURPLE */
+            --purple: #9B59B6;
+            --dark-purple: #7D3C98;
+            
+            /* ORANGE */
+            --orange: #F5A623;
+            --dark-orange: #E68A1A;
+            
+            /* RED */
+            --red: #E74C3C;
+            --light-red: #FADBD8;
+            
+            /* GRAY */
+            --gray-text: #333333;
+            --gray-secondary: #666666;
+            --gray-light: #999999;
+            --gray-lighter: #CCCCCC;
+            --gray-bg: #F5F7FA;
+            --white: #FFFFFF;
+            
+            /* STATUS */
+            --success-green: #27AE60;
+            --warning-orange: #E67E22;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--gray-bg);
+            color: var(--gray-text);
+            padding-bottom: 83px;
+        }
+
+        .app-container {
+            max-width: 390px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--gray-bg);
+            position: relative;
+        }
+
+        /* STATUS BAR */
+        .status-bar {
+            height: 44px;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .status-bar .time {
+            font-weight: 600;
+        }
+
+        .status-bar .icons {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .signal-bars {
+            display: flex;
+            gap: 2px;
+            align-items: flex-end;
+        }
+
+        .signal-bars span {
+            width: 3px;
+            background: var(--white);
+            border-radius: 1px;
+        }
+
+        .signal-bars span:nth-child(1) { height: 4px; }
+        .signal-bars span:nth-child(2) { height: 6px; }
+        .signal-bars span:nth-child(3) { height: 8px; }
+        .signal-bars span:nth-child(4) { height: 10px; }
+
+        /* HEADER */
+        .header {
+            height: 56px;
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 12px;
+            border-bottom: 1px solid var(--gray-lighter);
+            position: sticky;
+            top: 44px;
+            z-index: 99;
+        }
+
+        .header .menu-btn, .header .bell-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .header .menu-btn svg, .header .bell-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .header .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .header .logo-section .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header .logo-section .logo-icon {
+            width: 28px;
+            height: 28px;
+        }
+
+        .header .logo-section .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-text);
+            letter-spacing: -0.5px;
+        }
+
+        .header .logo-section .tagline {
+            font-size: 9px;
+            color: var(--gray-light);
+            font-weight: 400;
+        }
+
+        .header .bell-btn {
+            position: relative;
+        }
+
+        .header .bell-btn .badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 14px;
+            height: 14px;
+            background: var(--red);
+            color: var(--white);
+            font-size: 9px;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* GREETING SECTION */
+        .greeting-section {
+            background: var(--white);
+            padding: 20px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .greeting-section .avatar-container {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .greeting-section .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-green);
+            background: linear-gradient(135deg, #a8e6cf 0%, #88d8a8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            overflow: hidden;
+        }
+
+        .greeting-section .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .greeting-section .pro-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--primary-green);
+            border: 2px solid var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .greeting-section .greeting-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .greeting-section .greeting-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gray-text);
+            line-height: 26px;
+            margin-bottom: 4px;
+        }
+
+        .greeting-section .status-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-secondary);
+            margin-bottom: 8px;
+        }
+
+        .greeting-section .earnings-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--light-green);
+            border-radius: 8px;
+            padding: 6px 10px;
+            width: fit-content;
+        }
+
+        .greeting-section .earnings-badge .check-icon {
+            width: 12px;
+            height: 12px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .greeting-section .earnings-badge .check-icon svg {
+            width: 8px;
+            height: 8px;
+        }
+
+        .greeting-section .earnings-badge span {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--primary-green);
+        }
+
+        .greeting-section .pro-level {
+            background: var(--gray-bg);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            min-width: 70px;
+        }
+
+        .greeting-section .pro-level .label {
+            font-size: 9px;
+            color: var(--gray-light);
+            margin-bottom: 4px;
+        }
+
+        .greeting-section .pro-level .level {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-text);
+            margin-bottom: 6px;
+        }
+
+        .greeting-section .pro-level .progress {
+            width: 100%;
+            height: 6px;
+            background: var(--gray-lighter);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .greeting-section .pro-level .progress-fill {
+            height: 100%;
+            width: 70%;
+            background: var(--primary-green);
+            border-radius: 3px;
+        }
+
+        .greeting-section .pro-level .star-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* TOTAL BALANCE CARD */
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            border-radius: 20px;
+            padding: 24px;
+            margin: 0 16px 16px;
+            box-shadow: 0 4px 12px rgba(37, 196, 133, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .balance-card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .balance-card .card-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .balance-card .eye-icon {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .balance-card .amount {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 52px;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .balance-card .trend {
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 12px;
+        }
+
+        .balance-card .sparkline {
+            height: 60px;
+            margin: 12px -8px;
+        }
+
+        .balance-card .sparkline svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .balance-card .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .balance-card .update-text {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .balance-card .update-text svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .balance-card .wallet-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .balance-card .wallet-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* QUICK ACTIONS */
+        .quick-actions {
+            background: var(--white);
+            padding: 20px 16px;
+            margin-bottom: 12px;
+        }
+
+        .quick-actions .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+
+        .quick-actions .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .quick-actions .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .quick-actions .action-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.1s ease;
+        }
+
+        .quick-actions .action-circle:active {
+            transform: scale(0.95);
+            opacity: 0.9;
+        }
+
+        .quick-actions .action-circle.send {
+            background: var(--primary-green);
+            box-shadow: 0 2px 8px rgba(37, 196, 133, 0.2);
+        }
+
+        .quick-actions .action-circle.withdraw {
+            background: var(--primary-blue);
+            box-shadow: 0 2px 8px rgba(74, 144, 226, 0.2);
+        }
+
+        .quick-actions .action-circle.transfer {
+            background: var(--purple);
+            box-shadow: 0 2px 8px rgba(155, 89, 182, 0.2);
+        }
+
+        .quick-actions .action-circle.pay {
+            background: var(--orange);
+            box-shadow: 0 2px 8px rgba(245, 166, 35, 0.2);
+        }
+
+        .quick-actions .action-circle svg {
+            width: 28px;
+            height: 28px;
+            color: var(--white);
+        }
+
+        .quick-actions .action-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--gray-text);
+            text-align: center;
+            line-height: 13px;
+        }
+
+        /* REPARTITION SECTION */
+        .repartition-section {
+            background: var(--white);
+            padding: 20px 16px;
+            margin-bottom: 12px;
+        }
+
+        .repartition-section .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .repartition-section .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-text);
+        }
+
+        .repartition-section .section-subtitle {
+            font-size: 12px;
+            font-weight: 300;
+            color: var(--gray-light);
+        }
+
+        .repartition-section .content {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .repartition-section .donut-chart {
+            width: 140px;
+            height: 140px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .repartition-section .donut-chart svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .repartition-section .donut-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .repartition-section .donut-center .amount {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-text);
+            line-height: 24px;
+        }
+
+        .repartition-section .donut-center .currency {
+            font-size: 11px;
+            font-weight: 300;
+            color: var(--gray-light);
+        }
+
+        .repartition-section .legend {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .repartition-section .legend-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .repartition-section .legend-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .repartition-section .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .repartition-section .legend-text {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--gray-text);
+        }
+
+        .repartition-section .legend-amount {
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 20px;
+        }
+
+        .repartition-section .see-more {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--primary-green);
+            margin-top: 16px;
+            cursor: pointer;
+        }
+
+        /* MONTHLY OBJECTIVE */
+        .objective-section {
+            background: var(--white);
+            padding: 20px 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .objective-section .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .objective-section .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-text);
+        }
+
+        .objective-section .section-subtitle {
+            font-size: 12px;
+            font-weight: 300;
+            color: var(--gray-light);
+        }
+
+        .objective-section .content {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .objective-section .progress-circle {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .objective-section .progress-circle svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .objective-section .progress-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .objective-section .progress-center .percentage {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-green);
+            line-height: 32px;
+        }
+
+        .objective-section .progress-center .status {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--gray-secondary);
+        }
+
+        .objective-section .target-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 12px;
+        }
+
+        .objective-section .target-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-green);
+            line-height: 28px;
+        }
+
+        .objective-section .target-divider {
+            font-size: 16px;
+            color: var(--gray-lighter);
+        }
+
+        .objective-section .target-total {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-secondary);
+        }
+
+        .objective-section .see-more {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--primary-green);
+            margin-top: 16px;
+            cursor: pointer;
+        }
+
+        /* RECENT ACTIVITIES */
+        .activities-section {
+            background: var(--white);
+            padding: 20px 16px;
+            margin-bottom: 12px;
+        }
+
+        .activities-section .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+
+        .activities-section .activities-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .activities-section .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-bg);
+            cursor: pointer;
+        }
+
+        .activities-section .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activities-section .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .activities-section .activity-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--white);
+        }
+
+        .activities-section .activity-icon.income {
+            background: var(--primary-green);
+        }
+
+        .activities-section .activity-icon.sponsor {
+            background: var(--orange);
+        }
+
+        .activities-section .activity-icon.expense {
+            background: var(--primary-blue);
+        }
+
+        .activities-section .activity-info {
+            flex: 1;
+        }
+
+        .activities-section .activity-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-text);
+            line-height: 16px;
+            margin-bottom: 2px;
+        }
+
+        .activities-section .activity-date {
+            font-size: 11px;
+            font-weight: 300;
+            color: var(--gray-light);
+        }
+
+        .activities-section .activity-amount {
+            text-align: right;
+        }
+
+        .activities-section .activity-amount .amount {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 16px;
+            margin-bottom: 2px;
+        }
+
+        .activities-section .activity-amount .amount.positive {
+            color: var(--primary-green);
+        }
+
+        .activities-section .activity-amount .amount.negative {
+            color: var(--red);
+        }
+
+        .activities-section .activity-amount .status {
+            font-size: 10px;
+            font-weight: 300;
+        }
+
+        .activities-section .activity-amount .status.positive {
+            color: var(--primary-green);
+        }
+
+        .activities-section .activity-amount .status.negative {
+            color: var(--red);
+        }
+
+        .activities-section .see-more {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--primary-green);
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        /* FORMATION SECTION */
+        .formation-section {
+            background: var(--white);
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            margin: 0 16px 12px;
+        }
+
+        .formation-section .content {
+            display: flex;
+            gap: 12px;
+        }
+
+        .formation-section .thumbnail {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .formation-section .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .formation-section .play-btn svg {
+            width: 16px;
+            height: 16px;
+            color: var(--gray-text);
+            margin-left: 2px;
+        }
+
+        .formation-section .info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .formation-section .title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-text);
+            line-height: 16px;
+            margin-bottom: 6px;
+        }
+
+        .formation-section .meta {
+            font-size: 11px;
+            font-weight: 300;
+            color: var(--gray-light);
+            margin-bottom: 10px;
+        }
+
+        .formation-section .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            background: var(--primary-green);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px;
+            width: fit-content;
+            box-shadow: 0 2px 6px rgba(37, 196, 133, 0.2);
+            cursor: pointer;
+        }
+
+        /* BOTTOM NAVIGATION */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 390px;
+            height: 83px;
+            background: var(--white);
+            border-top: 1px solid var(--gray-lighter);
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding-top: 8px;
+            z-index: 1000;
+        }
+
+        .bottom-nav .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            min-width: 60px;
+        }
+
+        .bottom-nav .nav-item .icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .bottom-nav .nav-item .icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .bottom-nav .nav-item .label {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--gray-light);
+        }
+
+        .bottom-nav .nav-item.active .icon {
+            color: var(--primary-green);
+        }
+
+        .bottom-nav .nav-item.active .label {
+            color: var(--primary-green);
+        }
+
+        .bottom-nav .nav-item.qr .icon-wrapper {
+            width: 40px;
+            height: 40px;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -8px;
+        }
+
+        .bottom-nav .nav-item.qr .icon-wrapper svg {
+            width: 28px;
+            height: 28px;
+            color: var(--primary-green);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .app-container > * {
+            animation: fadeInUp 0.4s ease forwards;
+        }
+
+        .app-container > *:nth-child(1) { animation-delay: 0s; }
+        .app-container > *:nth-child(2) { animation-delay: 0.05s; }
+        .app-container > *:nth-child(3) { animation-delay: 0.1s; }
+        .app-container > *:nth-child(4) { animation-delay: 0.15s; }
+        .app-container > *:nth-child(5) { animation-delay: 0.2s; }
+        .app-container > *:nth-child(6) { animation-delay: 0.25s; }
+        .app-container > *:nth-child(7) { animation-delay: 0.3s; }
+        .app-container > *:nth-child(8) { animation-delay: 0.35s; }
+        .app-container > *:nth-child(9) { animation-delay: 0.4s; }
+        .app-container > *:nth-child(10) { animation-delay: 0.45s; }
+        .app-container > *:nth-child(11) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- STATUS BAR -->
+        <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+                <div class="signal-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="none" style="margin-left: 4px;">
+                    <path d="M2 6H14M2 6L5 2M2 6L5 10M5 4V8M11 4V8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg width="22" height="10" viewBox="0 0 22 10" fill="none" style="margin-left: 4px;">
+                    <rect x="1" y="1" width="16" height="5" rx="1" stroke="white" stroke-width="1.5"/>
+                    <path d="M19 3L19 7M19 8L19 8.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="menu-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2">
+                    <path d="M3 6H21M3 12H21M3 18H21" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="logo-section">
+                <div class="logo-row">
+                    <svg class="logo-icon" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="14" r="12" fill="#25C485"/>
+                        <path d="M10 14L12 16L18 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="logo-text">GOAL FINANCE</span>
+                </div>
+                <span class="tagline">Gère ton avenir. Vis ton rêve.</span>
+            </div>
+            <div class="bell-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2">
+                    <path d="M18 8A6 6 0 106 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="badge">3</span>
+            </div>
+        </div>
+
+        <!-- GREETING SECTION -->
+        <div class="greeting-section">
+            <div class="avatar-container">
+                <div class="avatar">
+                    <span>👤</span>
+                </div>
+                <div class="pro-badge">PRO</div>
+            </div>
+            <div class="greeting-content">
+                <div class="greeting-text">Bonjour, Souraka 👋</div>
+                <div class="status-text">Niveau PRO • Série de 12 jours 🔥</div>
+                <div class="earnings-badge">
+                    <div class="check-icon">
+                        <svg viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2">
+                            <path d="M2 5L4 7L8 3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span>+15 000 FCFA cette semaine</span>
+                </div>
+            </div>
+            <div class="pro-level">
+                <div class="label">Niveau actuel</div>
+                <div class="level">PRO</div>
+                <div class="progress">
+                    <div class="progress-fill"></div>
+                </div>
+                <svg class="star-icon" viewBox="0 0 16 16" fill="#25C485">
+                    <path d="M8 1L10 5.5L15 6L11.5 9.5L12.5 14.5L8 12L3.5 14.5L4.5 9.5L1 6L6 5.5L8 1Z" stroke="#25C485" stroke-width="1" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- TOTAL BALANCE CARD -->
+        <div class="balance-card">
+            <div class="card-header">
+                <span class="card-label">SOLDE TOTAL</span>
+                <svg class="eye-icon" viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="2">
+                    <path d="M1 10C1 10 4 4 10 4C16 4 19 10 19 10C19 10 16 16 10 16C4 16 1 10 1 10Z" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="10" r="3"/>
+                </svg>
+            </div>
+            <div class="amount">125 000 <span style="font-size: 20px; font-weight: 500;">FCFA</span></div>
+            <div class="trend">↑ +12% ce mois</div>
+            <div class="sparkline">
+                <svg viewBox="0 0 320 60" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="sparkGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:rgba(255,255,255,0.3)"/>
+                            <stop offset="100%" style="stop-color:rgba(255,255,255,0)"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M0 45 L20 40 L40 50 L60 35 L80 42 L100 30 L120 38 L140 25 L160 32 L180 20 L200 28 L240 15 L260 22 L280 18 L300 12 L320 8" 
+                          fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M0 45 L20 40 L40 50 L60 35 L80 42 L100 30 L120 38 L140 25 L160 32 L180 20 L200 28 L240 15 L260 22 L280 18 L300 12 L320 8 L320 60 L0 60 Z" 
+                          fill="url(#sparkGradient)"/>
+                </svg>
+            </div>
+            <div class="card-footer">
+                <div class="update-text">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M1 6C1 6 2.5 2 6 2C9.5 2 11 6 11 6C11 6 9.5 10 6 10C2.5 10 1 6 1 6Z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="6" cy="6" r="1"/>
+                    </svg>
+                    Mis à jour aujourd'hui, 09:41
+                </div>
+                <div class="wallet-icon">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="white" stroke-width="1.5">
+                        <rect x="1" y="4" width="16" height="10" rx="2"/>
+                        <path d="M1 7H17"/>
+                        <circle cx="14" cy="7" r="1"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="quick-actions">
+            <div class="section-title">Actions rapides</div>
+            <div class="actions-grid">
+                <div class="action-btn">
+                    <div class="action-circle send">
+                        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3V21M12 3L7 8M12 3L17 8"/>
+                        </svg>
+                    </div>
+                    <div class="action-label">Envoyer<br>de l'argent</div>
+                </div>
+                <div class="action-btn">
+                    <div class="action-circle withdraw">
+                        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21V7M12 21L7 16M12 21L17 16"/>
+                        </svg>
+                    </div>
+                    <div class="action-label">Retirer<br>de l'argent</div>
+                </div>
+                <div class="action-btn">
+                    <div class="action-circle transfer">
+                        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 14L12 19L17 14"/>
+                            <path d="M12 19V7"/>
+                            <path d="M7 14L12 9L17 14"/>
+                            <path d="M12 9V19"/>
+                        </svg>
+                    </div>
+                    <div class="action-label">Transférer<br>de l'argent</div>
+                </div>
+                <div class="action-btn">
+                    <div class="action-circle pay">
+                        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="22" height="18" rx="2"/>
+                            <path d="M8 10H20M8 14H20M8 18H14"/>
+                        </svg>
+                    </div>
+                    <div class="action-label">Payer<br>factures</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- REPARTITION SECTION -->
+        <div class="repartition-section">
+            <div class="section-header">
+                <span class="section-title">Répartition</span>
+                <span class="section-subtitle">Dépenses ce mois</span>
+            </div>
+            <div class="content">
+                <div class="donut-chart">
+                    <svg viewBox="0 0 140 140">
+                        <!-- Back segment (gray) -->
+                        <circle cx="70" cy="70" r="50" fill="none" stroke="#E8F8F3" stroke-width="20"/>
+                        <!-- Green segment 70% -->
+                        <circle cx="70" cy="70" r="50" fill="none" stroke="#25C485" stroke-width="20"
+                                stroke-dasharray="220 314" stroke-dashoffset="0" stroke-linecap="round"/>
+                        <!-- Blue segment 20% -->
+                        <circle cx="70" cy="70" r="50" fill="none" stroke="#4A90E2" stroke-width="20"
+                                stroke-dasharray="62.8 314" stroke-dashoffset="-220"/>
+                        <!-- Purple segment 10% -->
+                        <circle cx="70" cy="70" r="50" fill="none" stroke="#9B59B6" stroke-width="20"
+                                stroke-dasharray="31.4 314" stroke-dashoffset="-282.8"/>
+                    </svg>
+                    <div class="donut-center">
+                        <div class="amount">125 000</div>
+                        <div class="currency">FCFA</div>
+                    </div>
+                </div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-row">
+                            <div class="legend-dot" style="background: #25C485;"></div>
+                            <span class="legend-text"> Dépenses (70%)</span>
+                        </div>
+                        <span class="legend-amount" style="color: #25C485;">87 500 FCA</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-row">
+                            <div class="legend-dot" style="background: #4A90E2;"></div>
+                            <span class="legend-text"> Épargne (20%)</span>
+                        </div>
+                        <span class="legend-amount" style="color: #4A90E2;">25 000 FCA</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-row">
+                            <div class="legend-dot" style="background: #9B59B6;"></div>
+                            <span class="legend-text"> Investissement (10%)</span>
+                        </div>
+                        <span class="legend-amount" style="color: #9B59B6;">12 500 FCA</span>
+                    </div>
+                </div>
+            </div>
+            <div class="see-more">
+                <span>Voir plus</span>
+                <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 2L6 4L2 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- MONTHLY OBJECTIVE -->
+        <div class="objective-section">
+            <div class="section-header">
+                <span class="section-title">Objectif du mois</span>
+                <span class="section-subtitle">Épargner 200 000 FCA</span>
+            </div>
+            <div class="content">
+                <div class="progress-circle">
+                    <svg viewBox="0 0 120 120">
+                        <!-- Background circle -->
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="#E8F8F3" stroke-width="6"/>
+                        <!-- Progress arc 70% -->
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="#25C485" stroke-width="6"
+                                stroke-dasharray="237 341" stroke-dashoffset="0" stroke-linecap="round"
+                                transform="rotate(-90 60 60)"/>
+                    </svg>
+                    <div class="progress-center">
+                        <div class="percentage">70%</div>
+                        <div class="status">Atteint</div>
+                    </div>
+                </div>
+                <div class="target-text">
+                    <div class="target-number">140 000</div>
+                    <div>
+                        <span class="target-divider">/</span>
+                        <span class="target-total">200 000 FCA</span>
+                    </div>
+                </div>
+            </div>
+            <div class="see-more">
+                <span>Voir objectifs</span>
+                <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 2L6 4L2 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- RECENT ACTIVITIES -->
+        <div class="activities-section">
+            <div class="section-title">Activités récentes</div>
+            <div class="activities-list">
+                <div class="activity-item">
+                    <div class="activity-icon income">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L15 6L12 10L9 6L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 10V22" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="activity-info">
+                        <div class="activity-title">Prime match</div>
+                        <div class="activity-date">25 Mai 2024 • 14:30</div>
+                    </div>
+                    <div class="activity-amount">
+                        <div class="amount positive">+50 000 FCA</div>
+                        <div class="status positive">Reçu</div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon sponsor">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21V19C20 17.9 19.1 17 18 17H6C4.9 17 4 17.9 4 19V21" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="activity-info">
+                        <div class="activity-title">Sponsor - Équipement</div>
+                        <div class="activity-date">25 Mai 2024 • 10:15</div>
+                    </div>
+                    <div class="activity-amount">
+                        <div class="amount positive">+15 000 FCA</div>
+                        <div class="status positive">Reçu</div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon expense">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22S20 18 20 12V5L4 12" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M20 12H4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="activity-info">
+                        <div class="activity-title">Assurance</div>
+                        <div class="activity-date">24 Mai 2024 • 09:40</div>
+                    </div>
+                    <div class="activity-amount">
+                        <div class="amount negative">-10 000 FCA</div>
+                        <div class="status negative">Débit</div>
+                    </div>
+                </div>
+            </div>
+            <div class="see-more">
+                <span>Voir toutes les activités</span>
+                <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 2L6 4L2 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- FORMATION SECTION -->
+        <div class="formation-section">
+            <div class="content">
+                <div class="thumbnail">
+                    <div class="play-btn">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5,3 13,8 5,13" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="info">
+                    <div class="title">Gérer son argent comme un pro</div>
+                    <div class="meta">5 min • Finance</div>
+                    <div class="btn">Voir le cours</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+            <div class="nav-item active">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9L12 2L21 9V20C21 20.55 20.55 21 20 21H4C3.45 21 3 20.55 3 20V9Z"/>
+                        <path d="M9 21V12H15V21"/>
+                    </svg>
+                </div>
+                <span class="label">Accueil</span>
+            </div>
+            <div class="nav-item">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 21H4.6C3.6 21 3 20.4 3 19.4V3C3 2.4 3.4 2 4 2H15L21 8V19.4C21 20.4 20.4 21 19.4 21Z"/>
+                        <path d="M16 2V8H21"/>
+                        <path d="M7 12H13"/>
+                        <path d="M7 16H16"/>
+                    </svg>
+                </div>
+                <span class="label">Analyse</span>
+            </div>
+            <div class="nav-item qr">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <rect x="3" y="3" width="8" height="8" rx="1"/>
+                        <rect x="17" y="3" width="8" height="8" rx="1"/>
+                        <rect x="3" y="17" width="8" height="8" rx="1"/>
+                        <path d="M17 17H21V21H17V17Z"/>
+                        <path d="M17 17V21"/>
+                        <path d="M21 17H17"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="nav-item">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3H8C9.1 3 10 3.9 10 5V14C10 15.1 9.1 16 8 16H2V3Z"/>
+                        <path d="M22 3H16C14.9 3 14 3.9 14 5V14C14 15.1 14.9 16 16 16H22V3Z"/>
+                        <path d="M12 16V22"/>
+                        <path d="M12 22H8"/>
+                    </svg>
+                </div>
+                <span class="label">Formation</span>
+            </div>
+            <div class="nav-item">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 20C4 16 7.6 13 12 13C16.4 13 20 16 20 20"/>
+                    </svg>
+                </div>
+                <span class="label">Profil</span>
+            </div>
+        </nav>
+    </div>
+</body>
+</html>
